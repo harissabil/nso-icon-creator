@@ -237,17 +237,79 @@ img {
   background: #1c1c1c;
   padding: 8px var(--pad) 10px;
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
   align-items: center;
   justify-content: flex-end;
   flex-shrink: 0;
 }
 
+/* The prompts and the repo link wrap as one row, so on narrow screens
+   the link shares a line with a prompt instead of adding one. */
 .prompts {
+  display: contents;
+}
+
+/* Repo link, bottom-left like the Switch's info corner. Mouse/touch only:
+   it is not part of the console-style focus order. */
+.repo-link {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
   align-items: center;
-  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1;
+  text-decoration: none;
+  padding: 11px 12px;
+  margin-left: -12px;
+  margin-right: auto;
+  border-radius: 6px;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.repo-link:hover,
+.repo-link:focus-visible {
+  background: #1a3e56;
+  color: var(--text);
+  outline: none;
+}
+
+.repo-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.repo-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+}
+
+.repo-star {
+  width: 14px;
+  height: 14px;
+}
+
+@media (pointer: coarse) {
+  .repo-link {
+    min-height: 44px;
+  }
+}
+
+/* Narrow screens: icon and star count only. */
+@media (max-width: 48rem) {
+  .repo-label {
+    display: none;
+  }
+
+  .repo-stars {
+    margin-left: 0;
+  }
 }
 
 .prompt {
