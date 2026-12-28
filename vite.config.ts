@@ -22,29 +22,11 @@ function siteUrlPlugin(siteUrl: string): Plugin {
   }
 }
 
-const REPO = 'harissabil/nso-icon-creator'
-
-/** Star count at build time, or null if GitHub can't be reached. */
-async function fetchStars(token: string | undefined): Promise<number | null> {
-  try {
-    const res = await fetch(`https://api.github.com/repos/${REPO}`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-      signal: AbortSignal.timeout(5000),
-    })
-    if (!res.ok) return null
-    const { stargazers_count } = (await res.json()) as { stargazers_count?: unknown }
-    return typeof stargazers_count === 'number' ? stargazers_count : null
-  } catch {
-    return null
-  }
-}
-
 // https://vite.dev/config/
-export default defineConfig(async ({ mode }) => {
+export default defineConfig(({ mode }) => {
   // Reads .env files plus the real environment (which wins), so these work
   // from either `.env` or a CI variable.
   const env = loadEnv(mode, process.cwd(), '')
-  const stars = await fetchStars(env.GITHUB_TOKEN || env.GH_TOKEN)
 
   // base is set for GitHub Pages project sites (served from /<repo>/).
   // Override with BASE_PATH=/ to host at the root of a domain instead.
@@ -57,9 +39,5 @@ export default defineConfig(async ({ mode }) => {
   return {
     base,
     plugins: [react(), siteUrlPlugin(siteUrl)],
-    define: {
-      __REPO_URL__: JSON.stringify(`https://github.com/${REPO}`),
-      __REPO_STARS__: JSON.stringify(stars),
-    },
   }
 })
